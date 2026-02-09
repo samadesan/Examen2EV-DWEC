@@ -1,0 +1,24 @@
+$(document).ready(function () {
+    $("#extras").change(function () {
+        if ($(this).prop("checked")){
+            $.ajax({
+                type: "GET",
+                url: "extras.txt",
+                success: function(res){
+                    $('#divText').html(res);
+                    $('#divText').show();
+
+                    $('#divText').css({border: '5px solid #E6A4B4'}).animate({
+                        borderWidth: 20
+                    }, 500);
+
+                    $('#divText').css({fontSize: '12px'}).animate({
+                        fontSize: '25px'
+                    }, 500);
+                }
+            });
+        } else {
+            $('#divText').hide();
+        }
+    });
+});
